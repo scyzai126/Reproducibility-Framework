@@ -18,6 +18,9 @@ pytest
 # Run a single test file
 pytest tests/test_query_builder.py
 
+# Lint + tests with coverage + frontend type check, in one command (what CI runs)
+./check.sh
+
 # ── Frontend ─────────────────────────────────────────
 # Install dependencies (first time only)
 cd frontend && npm install
@@ -114,7 +117,7 @@ The description analyzer system prompt lives in `apps/api/app/prompts/descriptio
 
 ### Testing
 - **New Feature → New Test:** When adding a new module or feature under `apps/api/app/agent/`, add a corresponding `apps/api/tests/test_*.py` covering its core logic.
-- **Run Before Completing:** Before finishing a prompt that touched backend code, run `pytest` (from `apps/api/`) and confirm the suite passes. If a failure is pre-existing and unrelated to the current change, call it out explicitly rather than silently leaving it red.
+- **Run Before Completing:** Before finishing a prompt that touched backend code or `scripts/`, run `./check.sh` from the repo root (ruff, `pytest` with a coverage report, `tsc --noEmit` for the frontend) and report its result. The baseline is green — `1515 passed, 2 skipped, 10 xfailed` on 2026-11-30 — so any failure is new and is fixed or reported, never left red. The ten `xfail` marks are known subject-query failures; do not add an `xfail`, a `# noqa` or a `ruff.toml` baseline line to get new code past the check.
 - **Keep Tests in Sync:** If a refactor renames or removes a module, update or remove the tests that import it in the same change — don't leave a test importing a deleted module.
 
 ### Paper / LLM Runs (cost control)
