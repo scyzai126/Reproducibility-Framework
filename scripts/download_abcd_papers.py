@@ -56,7 +56,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_REPO_ROOT / "apps" / "api"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from app.agent import assay_service, immport_corpus  # noqa: E402
+from app.agent import immport_corpus  # noqa: E402
 from app.agent.jats_fetcher import unavailable_reason  # noqa: E402
 from app.agent.paper_reader import extract_pdf_text  # noqa: E402
 from download_immport_xml import _chunks, idconv, write_xml  # noqa: E402
@@ -328,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         print(f"  ask the ID converter : {len(to_fetch)}")
         print(f"  fetch from PMC       : up to {len(to_fetch)}")
-        print(f"  open-access PDF      : for those PMC does not carry"
+        print("  open-access PDF      : for those PMC does not carry"
               + (" (off: --no-pdf)" if args.no_pdf else "")
               + f"; {len([p for p in to_fetch if p['pmid'] in have_pdf])} already in {pdf_dir}")
         print("\n--dry-run: nothing written, nothing called.")

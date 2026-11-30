@@ -3,7 +3,6 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 
 from app.config import settings
 
-import os
 
 _connect_args = {"ssl": False}
 

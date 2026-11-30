@@ -8,7 +8,6 @@ from fastapi.testclient import TestClient
 from app.agent import assay_service
 from app.agent.assay_extractor import TRIMMED_FIELDS, AssayExtractionError
 from app.agent.assay_service import (
-    NothingToDoError,
     PaperNotFoundError,
     assay_report,
     locate_paper_xml,

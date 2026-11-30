@@ -59,7 +59,7 @@ def test_every_benchmark_filename_starts_with_its_study_accession(path: Path):
 
 def test_the_comparison_can_be_pointed_at_another_result_version(tmp_path, monkeypatch):
     """--registry-dir scores a different result folder and writes its report beside it."""
-    import importlib.util, json
+    import importlib.util
 
     script = BENCHMARK_DIR.parents[2] / "scripts" / "compare_assay_benchmark.py"
     spec = importlib.util.spec_from_file_location("compare_assay_benchmark_v3", script)

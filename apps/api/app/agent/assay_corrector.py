@@ -43,7 +43,6 @@ from app.agent.assay_verifier import (
     check_quote_verbatim,
     get_name,
     has_sentence_markers,
-    name_field,
 )
 from app.agent import assay_trace
 from app.agent.assay_extractor import paper_cache_key

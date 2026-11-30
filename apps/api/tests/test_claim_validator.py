@@ -6,9 +6,7 @@ import pytest
 from app.agent import claim_parser
 from app.agent.claim_parser import CLAIM_TYPES_PLACEHOLDER, load_prompt_with_claim_types
 from app.agent.claim_validator import (
-    CHECK_NAMES,
     CLOSED_BOOK_CHECKS,
-    METADATA_CHECK,
     build_report,
     build_summary,
     metadata_entries,

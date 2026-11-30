@@ -11,8 +11,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 
 from app.agent.assay_registry import load_verified_registry, merge_verified
-from app.agent.claim_parser import fetch_paper_content_async, parse_paper_claims_from_text, parse_paper_claims_step1_only, parse_paper_claims_noimmport, PaperNotAvailableError
-from app.agent.ncbi_utils import pmid_to_pmc_url, pmc_to_pmid
+from app.agent.claim_parser import fetch_paper_content_async, parse_paper_claims_from_text, parse_paper_claims_step1_only, PaperNotAvailableError
+from app.agent.ncbi_utils import pmid_to_pmc_url, pmc_to_pmid  # noqa: F401  (pmid_to_pmc_url is patched by tests/test_input_routing.py)
 from app.agent.paper_resolver import normalize_row_pmid
 from app.agent.description_analyzer import analyze_claims_batch, analyze_descriptions
 from app.agent.file_reader import read_file
@@ -21,7 +21,6 @@ from app.agent.query_builder import (
     resolve_and_build_queries,
 )
 from app.agent.signature_parser import (
-    format_claim_for_llm,
     format_claims_batch_for_llm,
     format_descriptions_for_llm,
     parse_claims,

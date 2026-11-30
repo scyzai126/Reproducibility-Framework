@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "apps" / "api"))
 
 from openai import AsyncOpenAI
 from app.agent.pdf_vision import extract_claims_from_pdf_images
-from app.agent.claim_parser import _get_client, _load_prompt, _strip_fences
+from app.agent.claim_parser import _load_prompt, _strip_fences
 from app.config import settings
 
 OUT_BASE = Path(__file__).parent / "data" / "claims" / "new_26_studies"
@@ -72,15 +72,15 @@ async def main(pdf_path: Path, pubmed_id: str, study_id: str) -> None:
     print(f"  claims found: {len([k for k in claims if k.startswith('claim_')])}")
 
     (out_dir / "assay.json").write_text(json.dumps(assays, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"  saved assay.json")
+    print("  saved assay.json")
 
     (out_dir / "claims.json").write_text(json.dumps(claims, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"  saved claims.json")
+    print("  saved claims.json")
 
     # Step 2: classify groups
     groups = await run_step2(claims, client)
     (out_dir / "claims_groups.json").write_text(json.dumps(groups, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"  saved claims_groups.json")
+    print("  saved claims_groups.json")
 
     print(f"\nDone. Files written to {out_dir}")
 

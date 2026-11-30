@@ -45,18 +45,14 @@ text, so the caller can fall back to the paper's PDF rather than extract from
 nothing.
 """
 
-import itertools
-import re
 import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "apps" / "api"))
 from app.agent.jats_parser import (
-    SENTENCE_SPLIT,
     number_sentences,
     parse_jats_xml,
-    strip_sentence_ids,
 )
 
 # The sentence-numbering itself lives in app.agent.jats_parser, imported above, because the

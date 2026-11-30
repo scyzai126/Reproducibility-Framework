@@ -1,6 +1,5 @@
 import json
 
-import pytest
 
 from app.agent.signature_parser import format_descriptions_for_llm, parse_signature
 

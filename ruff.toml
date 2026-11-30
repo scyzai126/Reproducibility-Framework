@@ -1,0 +1,55 @@
+# Lint for the Python under apps/api and scripts. Run through ./check.sh.
+target-version = "py310"
+extend-exclude = ["data", "experiment", "docs"]
+
+[lint]
+# Ruff's defaults (E4, E7, E9, F) plus limits on the size of a single function:
+# C901 branch complexity, PLR0912 branches, PLR0915 statements (ruff's default thresholds).
+select = ["E4", "E7", "E9", "F", "C901", "PLR0912", "PLR0915"]
+
+[lint.per-file-ignores]
+# Every script puts apps/api on sys.path before importing from it.
+"scripts/*.py" = ["E402"]
+
+# Baseline of 2026-11-30: findings that existed when ruff was introduced. A file listed here is
+# exempt from only the codes beside it; a new file gets every rule. Delete a line when its file
+# is cleaned up -- never add one to get new code past the check.
+"apps/api/app/agent/accession_validator.py" = ["C901", "PLR0912", "PLR0915"]
+"apps/api/app/agent/assay_consensus.py" = ["C901", "E741"]
+"apps/api/app/agent/assay_immport.py" = ["C901", "PLR0912"]
+"apps/api/app/agent/assay_merger.py" = ["C901"]
+"apps/api/app/agent/assay_obi_mapper.py" = ["C901"]
+"apps/api/app/agent/assay_service.py" = ["C901", "PLR0912", "PLR0915"]
+"apps/api/app/agent/claim_assay_linker.py" = ["C901", "PLR0912"]
+"apps/api/app/agent/claim_corrector.py" = ["C901", "PLR0912"]
+"apps/api/app/agent/claim_parser.py" = ["C901"]
+"apps/api/app/agent/data_availability.py" = ["C901", "PLR0912"]
+"apps/api/app/agent/data_availability_service.py" = ["C901", "PLR0912", "PLR0915"]
+"apps/api/app/agent/data_locator.py" = ["C901", "PLR0912"]
+"apps/api/app/agent/jats_parser.py" = ["C901", "E402", "PLR0912", "PLR0915"]
+"apps/api/app/agent/orchestrator.py" = ["C901", "PLR0912", "PLR0915"]
+"apps/api/app/agent/paper_resolver.py" = ["C901"]
+"apps/api/app/agent/paper_supplements.py" = ["C901"]
+"apps/api/app/agent/pdf_vision.py" = ["C901"]
+"apps/api/app/agent/query_builder.py" = ["C901", "PLR0912", "PLR0915"]
+"apps/api/run_claim.py" = ["C901", "PLR0915"]
+"apps/api/tests/test_assay_corrector.py" = ["F841"]
+"apps/api/tests/test_assay_obi_mapper.py" = ["E731"]
+"scripts/build_agent_immport_section.py" = ["C901"]
+"scripts/compare_assay_benchmark_v2.py" = ["C901", "PLR0912", "PLR0915"]
+"scripts/download_abcd_papers.py" = ["C901", "PLR0912", "PLR0915"]
+"scripts/download_immport_xml.py" = ["C901", "PLR0912", "PLR0915"]
+"scripts/download_jats_xml.py" = ["PLR0915"]
+"scripts/download_paper_supplements.py" = ["C901"]
+"scripts/download_pmc_corpus.py" = ["C901", "PLR0915"]
+"scripts/find_benchmark_obi_conflicts.py" = ["C901", "PLR0912"]
+"scripts/map_agent_assays_to_immport.py" = ["C901"]
+"scripts/remap_corpus_obi.py" = ["C901", "PLR0912", "PLR0915"]
+"scripts/run_assay_batch.py" = ["C901"]
+"scripts/run_assay_merge.py" = ["C901", "PLR0912"]
+"scripts/run_assay_pipeline.py" = ["C901", "PLR0912", "PLR0915"]
+"scripts/run_claim_doc.py" = ["C901"]
+"scripts/run_claim_pipeline.py" = ["C901"]
+"scripts/run_data_availability.py" = ["C901"]
+"scripts/run_immport_assays.py" = ["C901", "F841", "PLR0912", "PLR0915"]
+"scripts/run_jats_figures.py" = ["E741"]

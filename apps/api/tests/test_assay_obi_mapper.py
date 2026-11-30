@@ -328,7 +328,6 @@ def test_filter_still_guards_an_unpruned_vocabulary(tmp_path):
 
 def test_embedding_candidates_are_all_generic(monkeypatch):
     """Step 3 can never surface a compositional term, whatever the query embeds near."""
-    import numpy as np
 
     from app.agent import assay_obi_mapper
 
@@ -425,7 +424,6 @@ def test_a_name_the_vocabulary_carries_only_as_a_suffix_variant_now_costs_a_call
 
 def test_enrichment_does_not_resurrect_the_lexical_key_through_the_registry_key(monkeypatch):
     """enrich_assays_with_obi used to pass the registry key in as technique."""
-    from app.agent import assay_obi_mapper
     _no_step3(monkeypatch)
 
     enriched = enrich_assays_with_obi({"Flow Cytometry Analysis": {"sample_type": "PBMCs"}})

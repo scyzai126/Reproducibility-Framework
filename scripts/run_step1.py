@@ -8,13 +8,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "apps" / "api"))
 
 from app.agent.claim_parser import (
     get_assay_methods,
-    parse_paper_claims_step1_only,
     _fetch_paper_text,
     _get_client,
     _load_prompt,
     _strip_fences,
 )
-from app.config import settings
 
 STUDY = "SDY2189"
 PAPER_URL = "https://pmc.ncbi.nlm.nih.gov/articles/PMC8761119/"

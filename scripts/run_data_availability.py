@@ -41,7 +41,6 @@ Usage:
 """
 import argparse
 import asyncio
-import json
 import sys
 from pathlib import Path
 from typing import Optional
@@ -56,22 +55,14 @@ from app.agent.data_availability import (  # noqa: E402
     REUSED,
     ROLES,
     UNCLEAR,
-    DataAvailabilityError,
-    add_linked_datasets,
-    apply_validation,
     benchmark_papers,
     build_prompt,
-    build_record,
-    classify_candidates,
     group_mentions,
     llm_candidates,
-    repository_record,
     load_paper,
-    settle_drops,
 )
 
 from app.agent.data_availability_service import immport_lookup_factory, run_paper  # noqa: E402
-from app.config import settings  # noqa: E402
 
 from app.agent.assay_service import REGISTRY_ROOT  # noqa: E402
 

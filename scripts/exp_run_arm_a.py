@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "apps" / "api"))
 
-from app.agent.claim_parser import _get_client, _load_prompt, _strip_fences
+from app.agent.claim_parser import _get_client, _strip_fences
 from app.agent.pdf_direct import _pdf_file_content
 from app.config import settings
 

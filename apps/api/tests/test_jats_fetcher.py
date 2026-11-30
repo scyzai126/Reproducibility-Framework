@@ -7,7 +7,6 @@ questions were answered yes.
 """
 
 import asyncio
-from pathlib import Path
 
 import httpx
 import pytest

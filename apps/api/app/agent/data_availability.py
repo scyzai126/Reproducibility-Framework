@@ -29,7 +29,7 @@ from typing import Callable, Optional
 
 from openai import AsyncOpenAI
 
-from app.agent.accession_validator import NOT_FOUND, PRIVATE, UNCHECKED, VERIFIED
+from app.agent.accession_validator import NOT_FOUND, PRIVATE, VERIFIED
 from app.agent.claim_parser import _load_prompt, _strip_fences
 from app.agent.jats_parser import (
     _clean_text,

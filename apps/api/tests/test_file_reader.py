@@ -1,6 +1,6 @@
 import json
 import pytest
-from app.agent.file_reader import read_file, SUPPORTED_EXTENSIONS
+from app.agent.file_reader import read_file
 
 
 def test_read_txt(tmp_path):

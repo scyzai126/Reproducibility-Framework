@@ -177,7 +177,7 @@ def _comment_cell(row: dict) -> str:
 def render_row(row: dict, tech_ids: dict, label_of: dict, show_pmid: bool = False) -> str:
     r = row["record"]
     if r is None:
-        left = f'<td colspan="2" class="sub">No agent assay matches this experiment</td>'
+        left = '<td colspan="2" class="sub">No agent assay matches this experiment</td>'
     else:
         agent = E(r["key"])
         names = "; ".join(r.get("name_in_paper") or [])
