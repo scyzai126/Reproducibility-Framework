@@ -549,3 +549,8 @@ export interface AssayImmportResponse {
   degraded: boolean;
   warning: string | null;
 }
+
+/** The signed-in user, as /auth/me and /auth/verify return it. */
+export interface AuthUser {
+  email: string;
+}

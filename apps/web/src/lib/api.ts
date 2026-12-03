@@ -10,6 +10,7 @@ import type {
   AssayPaperAddResult,
   AssayPaperSummary,
   AssayRegistryResponse,
+  AuthUser,
   PaperRef,
   ResolveResponse,
 } from './types';
@@ -37,7 +38,13 @@ async function fetchWithTimeout(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetch(input, { ...init, signal: controller.signal });
+    const res = await fetch(input, { ...init, signal: controller.signal });
+    // The session ended (expired, or the address left the approved list). The /auth calls
+    // answer 401 as part of their own flow, so only everything else sends the user to log in.
+    if (res.status === 401 && !String(input).startsWith(`${BASE}/auth/`)) {
+      redirectToLogin();
+    }
+    return res;
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
       throw new Error(`Request timed out after ${Math.round(timeoutMs / 1000)}s`);
@@ -48,6 +55,59 @@ async function fetchWithTimeout(
     throw err;
   } finally {
     clearTimeout(timer);
+  }
+}
+
+// ── login ───────────────────────────────────────────────────────────────────
+// The session itself is an HttpOnly cookie the backend sets through the /backend proxy, so
+// it is same-origin and the browser sends it on every call here without being asked.
+
+const AUTH_TIMEOUT_MS = 20_000;
+
+function redirectToLogin(): void {
+  if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
+    window.location.assign('/login');
+  }
+}
+
+async function postAuth(path: string, body?: unknown): Promise<Response> {
+  const res = await fetchWithTimeout(`${BASE}/auth/${path}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  }, AUTH_TIMEOUT_MS);
+  if (!res.ok) {
+    throw new Error(await parseErrorDetail(res));
+  }
+  return res;
+}
+
+/** Resolves the same way whether or not the address is approved: the backend does not say. */
+export async function requestLoginCode(email: string): Promise<void> {
+  await postAuth('request-code', { email });
+}
+
+export async function verifyLoginCode(email: string, code: string): Promise<AuthUser> {
+  const res = await postAuth('verify', { email, code });
+  return res.json() as Promise<AuthUser>;
+}
+
+/** The signed-in user, or null when there is no valid session. */
+export async function fetchMe(): Promise<AuthUser | null> {
+  const res = await fetchWithTimeout(`${BASE}/auth/me`, {}, AUTH_TIMEOUT_MS);
+  if (res.status === 401) return null;
+  if (!res.ok) {
+    throw new Error(await parseErrorDetail(res));
+  }
+  return res.json() as Promise<AuthUser>;
+}
+
+/** Ends the session and leaves for the login page. */
+export async function logout(): Promise<void> {
+  try {
+    await postAuth('logout');
+  } finally {
+    redirectToLogin();
   }
 }
 
@@ -85,7 +145,7 @@ export async function runAgentText(message: string): Promise<AgentResponse> {
 }
 
 export async function fetchLog(): Promise<string> {
-  const res = await fetch(`${BASE}/agent/log`);
+  const res = await fetchWithTimeout(`${BASE}/agent/log`, {}, 15_000);
   if (!res.ok) return '';
   return res.text();
 }

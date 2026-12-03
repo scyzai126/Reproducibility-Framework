@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Sidebar from '@/components/Sidebar';
 import ChatMessageComponent from '@/components/ChatMessage';
 import ChatInput from '@/components/ChatInput';
-import { runAgentUpload, runAgentText } from '@/lib/api';
+import { fetchMe, logout, runAgentUpload, runAgentText } from '@/lib/api';
 import type { ChatMessage, ChatSession } from '@/lib/types';
 
 const STORAGE_KEY = 'chat_sessions';
@@ -32,6 +32,17 @@ export default function Home() {
   }, []);
   const [prefillText, setPrefillText] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+
+  // Who is signed in, for the sidebar. With no valid session, go and log in.
+  useEffect(() => {
+    fetchMe()
+      .then((user) => {
+        if (user) setUserEmail(user.email);
+        else window.location.assign('/login');
+      })
+      .catch(() => { /* backend unreachable: the first real request reports it */ });
+  }, []);
 
   useEffect(() => {
     try {
@@ -233,6 +244,8 @@ export default function Home() {
           onSelectSession={(id) => { handleSelectSession(id); if (window.innerWidth < 768) setSidebarOpen(false); }}
           cachedPmids={CACHED_PMIDS}
           onSelectPaper={(pmid) => { handleNewChat(); setPrefillText(`Analyze paper PMID:${pmid}`); if (window.innerWidth < 768) setSidebarOpen(false); }}
+          userEmail={userEmail}
+          onLogout={() => { void logout(); }}
         />
       </div>
 

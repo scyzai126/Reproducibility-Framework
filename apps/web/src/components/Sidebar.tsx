@@ -13,9 +13,11 @@ interface Props {
   onSelectSession: (id: string) => void;
   cachedPmids: string[];
   onSelectPaper: (pmid: string) => void;
+  userEmail: string | null;
+  onLogout: () => void;
 }
 
-export default function Sidebar({ sessions, currentId, isOpen, onToggle, onNewChat, onSelectSession, cachedPmids, onSelectPaper }: Props) {
+export default function Sidebar({ sessions, currentId, isOpen, onToggle, onNewChat, onSelectSession, cachedPmids, onSelectPaper, userEmail, onLogout }: Props) {
   // Collapsed by default: the list is 16 PMIDs and pushes the rest of the sidebar off-screen.
   const [papersExpanded, setPapersExpanded] = useState(false);
   // Collapsed too: the session list grows to 20 and buries "New analysis" and the Papers
@@ -161,6 +163,18 @@ export default function Sidebar({ sessions, currentId, isOpen, onToggle, onNewCh
         </div>
 
       </div>
+
+      {userEmail && (
+        <div className="px-3 py-2.5 border-t border-gray-200 flex items-center justify-between gap-2">
+          <span className="text-xs text-gray-600 truncate" title={userEmail}>{userEmail}</span>
+          <button
+            onClick={onLogout}
+            className="flex-shrink-0 text-xs text-gray-400 hover:text-emerald-700 transition-colors"
+          >
+            Log out
+          </button>
+        </div>
+      )}
 
       <div className="p-3 border-t border-gray-200">
         <p className="text-xs text-gray-400 text-center">An AI-powered reproducibility framework for systems immunology</p>
