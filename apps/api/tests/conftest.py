@@ -9,6 +9,18 @@ import pytest  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
+def _signed_in():
+    """Every /agent route now needs a session. Route tests are about the route, so they run
+    as a signed-in user; the login tests take this override off again."""
+    from app.auth.session import require_user
+    from app.main import app
+
+    app.dependency_overrides[require_user] = lambda: "tester@example.org"
+    yield
+    app.dependency_overrides.pop(require_user, None)
+
+
+@pytest.fixture(autouse=True)
 def _isolated_assay_cache(tmp_path, monkeypatch):
     """No test writes a new paper's results into the real data/cache/assays."""
     from app.agent import assay_service

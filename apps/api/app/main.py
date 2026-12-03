@@ -1,7 +1,9 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.auth_routes import router as auth_router
 from app.api.routes import router as agent_router
+from app.auth.session import require_user
 from app.plugins import auto_discover
 
 app = FastAPI(title="AI Agent", version="0.1.0")
@@ -17,7 +19,9 @@ app.add_middleware(
 auto_discover()
 
 # Include routers
-app.include_router(agent_router)
+app.include_router(auth_router)
+# Every agent endpoint needs a signed-in, approved user; /auth and /health stay open.
+app.include_router(agent_router, dependencies=[Depends(require_user)])
 
 
 @app.get("/health")

@@ -15,6 +15,23 @@ class Settings(BaseSettings):
     IMMPORT_USERNAME: str = ""
     IMMPORT_PASSWORD: str = ""
 
+    # ── Login (email one-time code) ──────────────────────────────────────────
+    # Comma-separated approved addresses. Empty means nobody can sign in.
+    AUTH_ALLOWED_EMAILS: str = ""
+    # Signs the session cookie. Empty means a random key per process: safe, but every
+    # restart signs everyone out.
+    AUTH_SECRET_KEY: str = ""
+    AUTH_CODE_TTL_MINUTES: int = 10
+    AUTH_SESSION_DAYS: int = 7
+    # A Secure cookie is only stored over HTTPS (browsers make an exception for localhost).
+    AUTH_COOKIE_SECURE: bool = True
+    # Empty SMTP_HOST means no email is sent and the code is written to the server log.
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM: str = ""
+
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8", "extra": "ignore"}
 
 
